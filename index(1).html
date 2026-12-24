@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="NEET 2027 preparation tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NEET 2027 • Study Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--text:#edf3fb;--muted:#9fb0c7;--line:#293950;--green:#50d6a0;--blue:#7db7ff;--amber:#f4c66a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,#0b1220 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;max-width:850px;margin:auto} .eyebrow{color:var(--green);font-weight:750;letter-spacing:.12em;font-size:11px}
+h1{font-size:26px;margin:5px 0 3px} .sub{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:0 14px 100px}.hero{background:linear-gradient(135deg,#1b3550,#142337);border:1px solid #31516d;border-radius:22px;padding:17px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.big{font-size:32px;font-weight:800}.muted{color:var(--muted)}.progress{height:9px;background:#26364c;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:var(--green);width:0;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:12px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:#0d1726f2;border-top:1px solid var(--line);backdrop-filter:blur(14px);z-index:4}
+nav button{background:transparent;color:var(--muted);border:0;padding:9px 12px;border-radius:12px;font-size:12px;flex:1;max-width:130px}nav button.active{background:#20334a;color:var(--green)}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;font:inherit;cursor:pointer}
+button.primary{background:var(--green);color:#062218;border:0;font-weight:750}
+h2{font-size:18px;margin:5px 0 12px}h3{font-size:15px;margin:0 0 8px}
+label{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #26364a;font-size:14px}label:last-child{border:0}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;flex:none;margin-top:1px}
+select,input,textarea{background:#0e1929;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:11px;font:inherit;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#23374c;color:var(--blue)}
+.topic{padding:11px;background:#0e1929;border-radius:12px;margin:7px 0}.topic small{color:var(--muted);display:block;margin-bottom:3px}
+.daynav{display:flex;gap:8px;align-items:center;margin-bottom:10px}.daynav button{padding:9px 12px}
+.notice{border:1px dashed #806b42;background:#2a251a;color:#f4d99a;border-radius:13px;padding:12px;font-size:13px;margin:10px 0}
+.hidden{display:none!important}.empty{color:var(--muted);padding:20px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+small{color:var(--muted)}.phase{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:13px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="eyebrow">YOUR MEDICAL JOURNEY</div><h1>NEET 2027 Tracker</h1><div class="sub">Study consistently. Track honestly. Improve every week.</div></header>
+<main>
+<section id="overview">
+ <div class="hero"><div class="row"><div><div class="eyebrow">CURRENT PREPARATION PHASE</div><h2 style="font-size:21px;margin:5px 0">Phase 1 · Foundation & Coverage</h2><div class="sub">24 Dec 2026 – 24 Jan 2027</div></div><span class="pill">GMC TARGET</span></div><div class="progress"><div class="fill" id="overallFill"></div></div><div class="row"><span class="sub">Tracked daily tasks completed</span><b id="overallPct">0%</b></div></div>
+ <div class="grid"><div class="stat"><strong id="daysDone">0</strong><span>Days with progress</span></div><div class="stat"><strong id="tasksDone">0</strong><span>Tasks completed</span></div><div class="stat"><strong id="mockCount">0</strong><span>Full mocks recorded</span></div><div class="stat"><strong id="mockBest">—</strong><span>Best mock score / 720</span></div></div>
+ <div class="card"><div class="row"><h2>Today's focus</h2><button onclick="go('plan')">Open plan →</button></div><div id="todayFocus" class="muted">Loading today's plan…</div></div>
+ <div class="card"><h2>Preparation roadmap</h2>
+  <div class="phase"><b>Phase 1 · 24 Dec – 24 Jan</b><div class="sub">NEET chapter coverage + daily board answer-writing.</div></div>
+  <div class="phase"><b>Phase 2 · Starts 25 Jan</b><div class="sub">Physics board-priority phase with daily NEET practice.</div></div>
+  <div class="phase"><b>Phase 3A · 17–26 Feb</b><div class="sub">Chemistry board-focused phase.</div></div>
+  <div class="phase"><b>Phase 3B · 28 Feb – 4 Mar</b><div class="sub">English board preparation.</div></div>
+  <div class="phase"><b>Phase 3C · 6–24 Mar</b><div class="sub">Biology board-focused phase.</div></div>
+  <div class="phase"><b>Phase 4 · From 26 Mar</b><div class="sub">Full NEET revision and mock-test preparation.</div></div>
+ </div>
+</section>
+<section id="plan" class="hidden">
+ <div class="row"><h2>Day-wise study plan</h2><span class="pill">Phase 1</span></div>
+ <div class="daynav"><button onclick="shiftDay(-1)">←</button><select id="daySelect" onchange="renderDay()"></select><button onclick="shiftDay(1)">→</button></div>
+ <div id="dayCard" class="card"></div>
+ <div class="notice">For each subject: learn concepts, read NCERT, solve 30–50 MCQs, and note mistakes/formulas. Revise the previous chapter for 15–20 minutes. Include CBSE board answer-writing daily.</div>
+ <div class="card"><h3>Daily completion checklist</h3><div id="dailyChecks"></div></div>
+</section>
+<section id="subjects" class="hidden">
+ <h2>Subject & chapter tracker</h2><div class="sub" style="margin-bottom:12px">Mark a chapter complete after learning, NCERT reading and question practice.</div>
+ <div class="card"><h3>Biology</h3><div id="bioList"></div></div>
+ <div class="card"><h3>Physics</h3><div id="phyList"></div></div>
+ <div class="card"><h3>Chemistry</h3><div id="chemList"></div></div>
+</section>
+<section id="mocks" class="hidden">
+ <h2>Mock test records</h2><div class="card"><h3>Add a test</h3><div class="two"><div><small>Date</small><input id="mockDate" type="date"></div><div><small>Score out of 720</small><input id="mockScore" type="number" min="0" max="720" placeholder="e.g. 420"></div></div><div style="margin-top:9px"><small>What needs improvement?</small><textarea id="mockNotes" rows="2" placeholder="Weak chapters, silly mistakes, time management…"></textarea></div><button class="primary" style="margin-top:10px;width:100%" onclick="addMock()">Save mock result</button></div>
+ <div class="card"><h3>Test history</h3><div id="mockHistory" class="muted">No mock tests recorded yet.</div></div>
+</section>
+<section id="settings" class="hidden">
+ <h2>Tracker settings</h2><div class="card"><h3>Backup your progress</h3><p class="sub">Export a backup file before changing phones or clearing browser data.</p><button class="primary" onclick="backup()">Export backup</button> <button onclick="document.getElementById('restoreFile').click()">Import backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div>
+ <div class="card"><h3>About this version</h3><p class="sub">The exact saved day-wise subjects are loaded for 24 Dec–15 Jan. Dates 16–24 Jan are left unfilled because their original daily chapter assignments were not available. Phase 2 onward is shown as the agreed roadmap; detailed daily subject assignments can be added when available.</p><button onclick="if(confirm('Clear all saved tracker progress on this device?')){localStorage.removeItem(KEY);location.reload()}">Reset all local progress</button></div>
+</section>
+</main>
+<nav><button class="active" data-tab="overview" onclick="go('overview')">⌂<br>Home</button><button data-tab="plan" onclick="go('plan')">▦<br>Daily plan</button><button data-tab="subjects" onclick="go('subjects')">✓<br>Chapters</button><button data-tab="mocks" onclick="go('mocks')">▤<br>Mocks</button><button data-tab="settings" onclick="go('settings')">⚙<br>More</button></nav>
+<script>
+const schedule = [["2026-12-24", "Human Reproduction", "Electrostatics", "Solutions"], ["2026-12-25", "Reproductive Health", "Capacitance", "Electrochemistry"], ["2026-12-26", "Inheritance", "Current Electricity", "Chemical Kinetics"], ["2026-12-27", "Molecular Basis of Inheritance", "Moving Charges & Magnetism", "Coordination Compounds"], ["2026-12-28", "Molecular Basis revision", "Magnetism & Matter", "d- and f-Block Elements"], ["2026-12-29", "Evolution", "Electromagnetic Induction", "Haloalkanes & Haloarenes"], ["2026-12-30", "Human Health and Disease", "Alternating Current", "Alcohols, Phenols & Ethers"], ["2026-12-31", "Microbes in Human Welfare", "Electromagnetic Waves", "Aldehydes, Ketones & Carboxylic Acids"], ["2027-01-01", "Biotechnology: Principles and Processes", "Ray Optics", "Amines"], ["2027-01-02", "Biotechnology: Applications", "Wave Optics", "Biomolecules"], ["2027-01-03", "Organisms and Populations", "Dual Nature of Radiation and Matter", "Mole Concept"], ["2027-01-04", "Ecosystem", "Atoms", "Atomic Structure"], ["2027-01-05", "Biodiversity and Conservation", "Nuclei", "Periodic Table"], ["2027-01-06", "The Living World + Biological Classification", "Semiconductor Electronics", "Chemical Bonding"], ["2027-01-07", "Plant Kingdom", "Units and Measurements", "Thermodynamics"], ["2027-01-08", "Animal Kingdom", "Motion in a Straight Line", "Chemical Equilibrium"], ["2027-01-09", "Morphology of Flowering Plants", "Motion in a Plane", "Ionic Equilibrium"], ["2027-01-10", "Anatomy of Flowering Plants", "Laws of Motion", "Redox Reactions"], ["2027-01-11", "Structural Organisation in Animals", "Work, Energy and Power", "Organic Chemistry Basics"], ["2027-01-12", "Cell: The Unit of Life", "Centre of Mass", "Hydrocarbons"], ["2027-01-13", "Biomolecules", "Rotational Motion", "Thermodynamics revision"], ["2027-01-14", "Cell Cycle and Cell Division", "Gravitation", "Physical Chemistry revision"], ["2027-01-15", "Photosynthesis + Respiration", "Mechanical Properties", "Organic Chemistry revision"]];
+const KEY='neet2027tracker_v1';
+const routine=['Biology: concepts + NCERT + MCQs','Physics: concepts + examples + MCQs','Chemistry: concepts + NCERT + MCQs','Board answer-writing / written practice','15–20 min revision of previous chapter','Mistake notebook + formula revision'];
+let db=JSON.parse(localStorage.getItem(KEY)||'{}');db.daily??={};db.chapters??={};db.mocks??=[];
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refreshStats()}
+function dateStr(d){return d.toISOString().slice(0,10)}
+let selected=dateStr(new Date());const start='2026-12-24',end='2027-01-24';
+const sel=document.getElementById('daySelect');
+for(let d=new Date(start+'T12:00:00');dateStr(d)<=end;d.setDate(d.getDate()+1)){let s=dateStr(d),o=document.createElement('option');o.value=s;o.textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short'});sel.append(o)}
+selected=(selected<start||selected>end)?start:selected;sel.value=selected;
+function planFor(s){return schedule.find(x=>x[0]===s)}
+function renderDay(){selected=sel.value;let p=planFor(selected),dt=new Date(selected+'T12:00:00');let title=dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let card=document.getElementById('dayCard');
+if(p){card.innerHTML=`<div class="row"><span class="pill">${title}</span><span class="pill">Phase 1</span></div><div class="topic"><small>BIOLOGY</small><b>${p[1]}</b></div><div class="topic"><small>PHYSICS</small><b>${p[2]}</b></div><div class="topic"><small>CHEMISTRY</small><b>${p[3]}</b></div>`}
+else{card.innerHTML=`<div class="pill">${title}</div><div class="notice">Original daily chapter assignments for this date were not present in the saved plan, so no chapters have been invented.</div><p class="sub">Use the general daily routine below, or add the exact targets when you have them.</p><textarea id="customPlan" rows="3" placeholder="Add your exact Biology / Physics / Chemistry targets…">${(db.custom?.[selected]||'').replaceAll('<','&lt;')}</textarea><button style="margin-top:8px" onclick="saveCustom()">Save targets</button>`}
+let arr=db.daily[selected]||[];document.getElementById('dailyChecks').innerHTML=routine.map((x,i)=>`<label><input type="checkbox" ${arr.includes(i)?'checked':''} onchange="toggleDaily(${i},this.checked)"><span>${x}</span></label>`).join('');
+}
+function saveCustom(){db.custom??={};db.custom[selected]=document.getElementById('customPlan').value;save();alert('Targets saved on this device.')}
+function toggleDaily(i,v){let a=db.daily[selected]||[];db.daily[selected]=v?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}
+function shiftDay(n){let i=sel.selectedIndex;sel.selectedIndex=Math.max(0,Math.min(sel.options.length-1,i+n));renderDay()}
+function go(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='subjects')renderSubjects();if(id==='mocks')renderMocks();if(id==='plan')renderDay()}
+function renderSubjects(){let groups=[['bioList',1],['phyList',2],['chemList',3]];groups.forEach(([id,col])=>{let names=[...new Set(schedule.map(x=>x[col]))];document.getElementById(id).innerHTML=names.map(n=>`<label><input type="checkbox" ${db.chapters[n]?'checked':''} onchange="db.chapters['${n.replaceAll("'","\\'")}']=this.checked;save()"><span>${n}</span></label>`).join('')})}
+function addMock(){let date=document.getElementById('mockDate').value,score=Number(document.getElementById('mockScore').value),notes=document.getElementById('mockNotes').value;if(!date||!Number.isFinite(score)||score<0||score>720){alert('Enter a date and a score from 0 to 720.');return}db.mocks.push({date,score,notes});db.mocks.sort((a,b)=>a.date.localeCompare(b.date));save();document.getElementById('mockScore').value='';document.getElementById('mockNotes').value='';renderMocks()}
+function renderMocks(){let el=document.getElementById('mockHistory');el.innerHTML=db.mocks.length?'<table><tr><th>Date</th><th>Score</th><th>Review</th></tr>'+db.mocks.map((m,i)=>`<tr><td>${m.date}</td><td><b>${m.score}/720</b></td><td>${(m.notes||'—').replaceAll('<','&lt;')} <button onclick="db.mocks.splice(${i},1);save();renderMocks()">×</button></td></tr>`).join('')+'</table>':'No mock tests recorded yet.'}
+function refreshStats(){let vals=Object.values(db.daily),done=vals.reduce((a,b)=>a+b.length,0),days=vals.filter(a=>a.length).length,total=Object.keys(db.daily).length*routine.length;let pct=total?Math.round(done/(total)*100):0;document.getElementById('tasksDone').textContent=done;document.getElementById('daysDone').textContent=days;document.getElementById('overallPct').textContent=pct+'%';document.getElementById('overallFill').style.width=pct+'%';document.getElementById('mockCount').textContent=db.mocks.length;document.getElementById('mockBest').textContent=db.mocks.length?Math.max(...db.mocks.map(m=>m.score)):'—'}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='neet-2027-tracker-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();location.reload()}catch{alert('That backup file could not be read.')}};r.readAsText(f)}
+function init(){let p=planFor(dateStr(new Date()));document.getElementById('todayFocus').innerHTML=p?`<b>Biology:</b> ${p[1]}<br><b>Physics:</b> ${p[2]}<br><b>Chemistry:</b> ${p[3]}`:'Choose a date in Daily plan to view your assigned chapters.';refreshStats();renderDay();if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+init();
+</script></body></html>
